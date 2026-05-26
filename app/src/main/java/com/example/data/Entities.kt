@@ -14,7 +14,8 @@ data class TransactionEntity(
     val date: String, // YYYY-MM-DD
     val time: String, // HH:MM
     val isFullyPaid: Boolean,
-    val additionalFields: String = "" // Stored as "key1:value1|key2:value2"
+    val additionalFields: String = "", // Stored as "key1:value1|key2:value2"
+    val creditAmount: Double = 0.0
 ) {
     fun getFieldsMap(): Map<String, String> {
         if (additionalFields.isBlank()) return emptyMap()
@@ -70,4 +71,13 @@ data class CategoryEntity(
     val nameAr: String,
     val nameEn: String,
     val iconUrl: String = ""
+)
+
+@Entity(tableName = "suppliers")
+data class SupplierEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val name: String,
+    val phone: String = "",
+    val address: String = "",
+    val balance: Double = 0.0
 )

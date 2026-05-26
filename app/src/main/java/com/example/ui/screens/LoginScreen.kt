@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.ui.Locales
 import com.example.ui.DaftraViewModel
+import com.example.ui.components.PromotionalFooter
 import kotlinx.coroutines.flow.collectLatest
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -70,6 +71,9 @@ fun LoginScreen(
                     containerColor = MaterialTheme.colorScheme.surface
                 )
             )
+        },
+        bottomBar = {
+            PromotionalFooter()
         }
     ) { innerPadding ->
         Box(

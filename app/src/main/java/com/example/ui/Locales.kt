@@ -103,7 +103,18 @@ object Locales {
             "select_item_count" to "الكمية:",
             "added_to_cart" to "تم التحديد والمجموع:",
             "delete_confirm" to "هل متأكد من الحذف؟",
-            "warning" to "تنبيه"
+            "warning" to "تنبيه",
+            "col_credit" to "الرصيد الدائن",
+            "credit_balance_screen" to "الرصيد الدائن",
+            "debt_balance_screen" to "الرصيد المديون",
+            "customers_screen" to "العملاء",
+            "suppliers_screen" to "الموردين",
+            "products_screen" to "المنتجات",
+            "add_supplier_title" to "إضافة مورد جديد",
+            "supplier_name" to "اسم المورد",
+            "supplier_phone" to "رقم الهاتف",
+            "supplier_address" to "العنوان",
+            "supplier_balance" to "رصيد المورد"
         ),
         "en" to mapOf(
             "app_name" to "Daftra",
@@ -184,7 +195,18 @@ object Locales {
             "select_item_count" to "Qty:",
             "added_to_cart" to "Selected Total:",
             "delete_confirm" to "Are you sure you want to delete?",
-            "warning" to "Warning"
+            "warning" to "Warning",
+            "col_credit" to "Credit Balance",
+            "credit_balance_screen" to "Credit Balance",
+            "debt_balance_screen" to "Debt Balance",
+            "customers_screen" to "Customers",
+            "suppliers_screen" to "Suppliers",
+            "products_screen" to "Products",
+            "add_supplier_title" to "Add New Supplier",
+            "supplier_name" to "Supplier Name",
+            "supplier_phone" to "Phone Number",
+            "supplier_address" to "Address",
+            "supplier_balance" to "Supplier Balance"
         )
     )
 

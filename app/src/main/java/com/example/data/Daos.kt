@@ -89,3 +89,21 @@ interface CategoryDao {
     @Delete
     suspend fun deleteCategory(category: CategoryEntity)
 }
+
+@Dao
+interface SupplierDao {
+    @Query("SELECT * FROM suppliers ORDER BY name ASC")
+    fun getAllSuppliers(): Flow<List<SupplierEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertSupplier(supplier: SupplierEntity): Long
+
+    @Update
+    suspend fun updateSupplier(supplier: SupplierEntity)
+
+    @Delete
+    suspend fun deleteSupplier(supplier: SupplierEntity)
+
+    @Query("SELECT * FROM suppliers WHERE id = :id")
+    suspend fun getSupplierById(id: Long): SupplierEntity?
+}

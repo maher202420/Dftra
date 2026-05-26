@@ -1,5 +1,5 @@
 {
-  "name": "Daftra - دفترة",
+  "name": "الماهر للحسابات",
   "description": "نظام حسابات وحماية متكامل للمحلات التجارية والعملاء - إدارة مبيعات وديون ومستخدمين وأقسام",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

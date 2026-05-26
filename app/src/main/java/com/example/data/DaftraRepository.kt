@@ -8,12 +8,14 @@ class DaftraRepository(private val db: AppDatabase) {
     val userDao = db.userDao()
     val settingsDao = db.settingsDao()
     val categoryDao = db.categoryDao()
+    val supplierDao = db.supplierDao()
 
     val allTransactions: Flow<List<TransactionEntity>> = transactionDao.getAllTransactions()
     val allProducts: Flow<List<ProductEntity>> = productDao.getAllProducts()
     val allUsers: Flow<List<UserEntity>> = userDao.getAllUsers()
     val settingsFlow: Flow<SettingsEntity?> = settingsDao.getSettingsFlow()
     val allCategories: Flow<List<CategoryEntity>> = categoryDao.getAllCategories()
+    val allSuppliers: Flow<List<SupplierEntity>> = supplierDao.getAllSuppliers()
 
     suspend fun getSettings(): SettingsEntity? = settingsDao.getSettings()
     suspend fun saveSettings(settings: SettingsEntity) = settingsDao.insertOrUpdateSettings(settings)
@@ -40,6 +42,12 @@ class DaftraRepository(private val db: AppDatabase) {
     suspend fun insertCategory(category: CategoryEntity): Long = categoryDao.insertCategory(category)
     suspend fun updateCategory(category: CategoryEntity) = categoryDao.updateCategory(category)
     suspend fun deleteCategory(category: CategoryEntity) = categoryDao.deleteCategory(category)
+
+    // Suppliers
+    suspend fun insertSupplier(supplier: SupplierEntity): Long = supplierDao.insertSupplier(supplier)
+    suspend fun updateSupplier(supplier: SupplierEntity) = supplierDao.updateSupplier(supplier)
+    suspend fun deleteSupplier(supplier: SupplierEntity) = supplierDao.deleteSupplier(supplier)
+    suspend fun getSupplierById(id: Long): SupplierEntity? = supplierDao.getSupplierById(id)
 
     // Reset database to initial schema / erase
     suspend fun clearAllTransactions() {

@@ -15,9 +15,10 @@ import kotlinx.coroutines.launch
         ProductEntity::class,
         UserEntity::class,
         SettingsEntity::class,
-        CategoryEntity::class
+        CategoryEntity::class,
+        SupplierEntity::class
     ],
-    version = 1,
+    version = 2,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -26,6 +27,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun userDao(): UserDao
     abstract fun settingsDao(): SettingsDao
     abstract fun categoryDao(): CategoryDao
+    abstract fun supplierDao(): SupplierDao
 
     companion object {
         @Volatile
@@ -38,6 +40,7 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "daftra_database"
                 )
+                .fallbackToDestructiveMigration()
                 .addCallback(DatabaseCallback(scope))
                 .build()
                 INSTANCE = instance
@@ -63,7 +66,7 @@ abstract class AppDatabase : RoomDatabase() {
             db.settingsDao().insertOrUpdateSettings(
                 SettingsEntity(
                     id = 1,
-                    appName = "Daftra - دفترة",
+                    appName = "تطبيق الماهر للحسابات - Maher Accounting App",
                     primaryColor = "#1A237E",
                     secondaryColor = "#FFD700",
                     backgroundColor = "#FFFFFF",
@@ -77,7 +80,7 @@ abstract class AppDatabase : RoomDatabase() {
             db.userDao().insertUser(
                 UserEntity(
                     username = "WAM2026",
-                    password = "maher--736462",
+                    password = "123456",
                     isAdmin = true,
                     permissions = "ALL",
                 )
@@ -147,6 +150,24 @@ abstract class AppDatabase : RoomDatabase() {
                     time = "10:00",
                     isFullyPaid = false,
                     additionalFields = "الملاحظات:رصيد سابق"
+                )
+            )
+
+            // 6. Default Suppliers
+            db.supplierDao().insertSupplier(
+                SupplierEntity(
+                    name = "شركة المراعي المحدودة",
+                    phone = "920000244",
+                    address = "الرياض، المملكة العربية السعودية",
+                    balance = 12500.0
+                )
+            )
+            db.supplierDao().insertSupplier(
+                SupplierEntity(
+                    name = "مؤسسة التموين الغذائي العربي",
+                    phone = "0114059341",
+                    address = "جدة، حي الشرفية",
+                    balance = 3450.0
                 )
             )
         }

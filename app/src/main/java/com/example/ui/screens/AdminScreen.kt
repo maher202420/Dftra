@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.sp
 import com.example.data.*
 import com.example.ui.Locales
 import com.example.ui.DaftraViewModel
+import com.example.ui.components.PromotionalFooter
 import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -59,6 +60,9 @@ fun AdminScreen(
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface)
             )
+        },
+        bottomBar = {
+            PromotionalFooter()
         }
     ) { innerPadding ->
         Row(
@@ -450,15 +454,6 @@ fun SettingsPanel(
     ) {
         Text(Locales.string("app_settings"), fontSize = 18.sp, fontWeight = FontWeight.Bold)
 
-        // Title and Visual Branding
-        OutlinedTextField(
-            value = title,
-            onValueChange = { title = it },
-            label = { Text(Locales.string("app_name")) },
-            modifier = Modifier.fillMaxWidth(),
-            singleLine = true
-        )
-
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedTextField(
                 value = primaryColorHex,
@@ -496,7 +491,7 @@ fun SettingsPanel(
         Button(
             onClick = {
                 viewModel.updateSystemSettings(
-                    title,
+                    settings?.appName ?: "تطبيق الماهر للحسابات - Maher Accounting App",
                     primaryColorHex,
                     secondaryColorHex,
                     backgroundColorHex,

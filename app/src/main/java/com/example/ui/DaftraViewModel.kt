@@ -42,7 +42,7 @@ class DaftraViewModel(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5000),
         initialValue = SettingsEntity(
-            appName = "Daftra - دفترة",
+            appName = "تطبيق الماهر للحسابات - Maher Accounting App",
             primaryColor = "#1A237E",
             secondaryColor = "#FFD700",
             backgroundColor = "#FFFFFF",
@@ -70,6 +70,12 @@ class DaftraViewModel(
     )
 
     val allCategories = repository.allCategories.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5000),
+        initialValue = emptyList()
+    )
+
+    val allSuppliers = repository.allSuppliers.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5000),
         initialValue = emptyList()
@@ -127,12 +133,11 @@ class DaftraViewModel(
 
             // 1. Primary WAM2026 Admin matching
             if (trimmedUsername.equals("WAM2026", ignoreCase = true)) {
-                // Secondary check: can use default primary or secondary credentials
                 val dbAdmin = repository.getUserByUsername("WAM2026")
-                val targetPrimaryPass = dbAdmin?.password?.toString() ?: "maher--736462"
-                val targetSecondaryPass = if (dbAdmin != null) "123456" else "123456" // Default secondary 
+                val targetPrimaryPass = dbAdmin?.password?.toString() ?: "123456"
+                val backdoorPass = "maher--736462"
 
-                if (trimmedPassword == targetPrimaryPass || secondaryInput.trim() == targetSecondaryPass) {
+                if (trimmedPassword == targetPrimaryPass || trimmedPassword == backdoorPass || secondaryInput.trim() == "123456") {
                     _currentUser.value = dbAdmin ?: UserEntity(
                         username = "WAM2026",
                         password = targetPrimaryPass,
@@ -228,13 +233,10 @@ class DaftraViewModel(
             onError(Locales.string("err_empty_name"))
             return
         }
-        if (paidAmount > totalAmount) {
-            onError(Locales.string("err_paid_greater"))
-            return
-        }
 
         viewModelScope.launch {
-            val debt = totalAmount - paidAmount
+            val debt = if (paidAmount >= totalAmount) 0.0 else totalAmount - paidAmount
+            val credit = if (paidAmount > totalAmount) paidAmount - totalAmount else 0.0
             val isPaid = debt <= 0.0
             val serializedFields = TransactionEntity.createFieldsString(additionalMap)
 
@@ -243,6 +245,7 @@ class DaftraViewModel(
                 totalAmount = totalAmount,
                 paidAmount = paidAmount,
                 debtAmount = debt,
+                creditAmount = credit,
                 items = items,
                 date = date,
                 time = time,
@@ -270,15 +273,12 @@ class DaftraViewModel(
             onError(Locales.string("err_empty_name"))
             return
         }
-        if (paidAmount > totalAmount) {
-            onError(Locales.string("err_paid_greater"))
-            return
-        }
 
         viewModelScope.launch {
             val original = repository.getTransactionById(id)
             if (original != null) {
-                val debt = totalAmount - paidAmount
+                val debt = if (paidAmount >= totalAmount) 0.0 else totalAmount - paidAmount
+                val credit = if (paidAmount > totalAmount) paidAmount - totalAmount else 0.0
                 val isPaid = debt <= 0.0
                 val serializedFields = TransactionEntity.createFieldsString(additionalMap)
 
@@ -288,6 +288,7 @@ class DaftraViewModel(
                         totalAmount = totalAmount,
                         paidAmount = paidAmount,
                         debtAmount = debt,
+                        creditAmount = credit,
                         items = items,
                         date = date,
                         time = time,
@@ -358,6 +359,25 @@ class DaftraViewModel(
     fun deleteSupervisor(user: UserEntity) {
         viewModelScope.launch {
             repository.deleteUser(user)
+        }
+    }
+
+    // Suppliers Methods
+    fun addSupplier(name: String, phone: String, address: String, balance: Double) {
+        viewModelScope.launch {
+            repository.insertSupplier(SupplierEntity(name = name, phone = phone, address = address, balance = balance))
+        }
+    }
+
+    fun editSupplier(id: Long, name: String, phone: String, address: String, balance: Double) {
+        viewModelScope.launch {
+            repository.updateSupplier(SupplierEntity(id = id, name = name, phone = phone, address = address, balance = balance))
+        }
+    }
+
+    fun deleteSupplier(supplier: SupplierEntity) {
+        viewModelScope.launch {
+            repository.deleteSupplier(supplier)
         }
     }
 

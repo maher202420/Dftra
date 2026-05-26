@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.sp
 import com.example.data.TransactionEntity
 import com.example.ui.Locales
 import com.example.ui.DaftraViewModel
+import com.example.ui.components.PromotionalFooter
 import java.text.SimpleDateFormat
 import java.util.*
 
@@ -92,9 +93,10 @@ fun TransactionFormScreen(
     // Auto calculations logic
     val totalVal = totalAmountInput.toDoubleOrNull() ?: 0.0
     val paidVal = paidAmountInput.toDoubleOrNull() ?: 0.0
-    val debtCalculated = maxOf(0.0, totalVal - paidVal)
-    val isPaidFully = paidVal == totalVal && totalVal > 0.0
-    val validationError = paidVal > totalVal
+    val debtCalculated = if (paidVal >= totalVal) 0.0 else totalVal - paidVal
+    val creditCalculated = if (paidVal > totalVal) paidVal - totalVal else 0.0
+    val isPaidFully = paidVal >= totalVal && totalVal > 0.0
+    val validationError = false
 
     Scaffold(
         topBar = {
@@ -112,6 +114,9 @@ fun TransactionFormScreen(
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface)
             )
+        },
+        bottomBar = {
+            PromotionalFooter()
         }
     ) { innerPadding ->
         Column(
@@ -186,14 +191,24 @@ fun TransactionFormScreen(
             }
 
             // Calculations feedback banners
-            if (validationError) {
-                Text(
-                    text = Locales.string("err_paid_greater"),
-                    color = MaterialTheme.colorScheme.error,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.padding(horizontal = 4.dp)
-                )
+            if (creditCalculated > 0.0) {
+                Card(
+                    colors = CardDefaults.cardColors(containerColor = Color(0xFFE3F2FD)),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Row(
+                        modifier = Modifier.padding(12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(Icons.Default.CreditCard, contentDescription = null, tint = Color(0xFF1976D2))
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = "${Locales.string("col_credit")}: ${String.format(Locale.US, "%.2f", creditCalculated)}",
+                            color = Color(0xFF1976D2),
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
             } else if (isPaidFully) {
                 Card(
                     colors = CardDefaults.cardColors(containerColor = Color(0xFFE8F5E9)),
